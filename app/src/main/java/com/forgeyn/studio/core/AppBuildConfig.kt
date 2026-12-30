@@ -12,13 +12,13 @@ package com.forgeyn.studio.core
  * database directly; edge functions are the sole carrier between
  * frontend and backend.
  */
-class AppBuildConfig {
+open class AppBuildConfig {
     /** The edge functions base (…supabase.co/functions/v1) — empty on a debug build without env; the UI shows an honest configuration error. */
-    val edgeBaseUrl: String = com.forgeyn.studio.BuildConfig.EDGE_BASE_URL.trim().trimEnd('/')
+    open val edgeBaseUrl: String = com.forgeyn.studio.BuildConfig.EDGE_BASE_URL.trim().trimEnd('/')
         .takeIf { it.startsWith("https://") } ?: ""
 
     /** The site origin (https://forgeyn.com) — the OTA manifest + web lanes. */
-    val siteUrl: String = com.forgeyn.studio.BuildConfig.SITE_URL.trim().trimEnd('/')
+    open val siteUrl: String = com.forgeyn.studio.BuildConfig.SITE_URL.trim().trimEnd('/')
         .takeIf { it.startsWith("https://") } ?: ""
 
     /** The OTA manifest endpoint on the site's own origin. */
