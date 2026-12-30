@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The post-splash theme: a plain framework NoActionBar surface —
+         Compose renders the entire UI and its own dark/light canvas; this
+         theme only pins the window (transparent bars, the platform's dark
+         boot canvas so there is never a white flash). -->
+    <style name="Theme.Forgeyn" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/forge_canvas_dark</item>
+    </style>
+
+    <style name="Theme.Forgeyn.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/forge_canvas_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.Forgeyn</item>
+    </style>
+</resources>

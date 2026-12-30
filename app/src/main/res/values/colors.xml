@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- THE PLATFORM CANVAS (ONE-SHADE LAW: never #000000) -->
+    <color name="forge_canvas_dark">#FF161514</color>
+</resources>

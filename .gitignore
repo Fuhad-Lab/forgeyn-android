@@ -1,4 +1,15 @@
-
 # secrets — never committed
 forgeyn-release.keystore
-android/keystore.properties
+keystore.properties
+*.keystore
+
+# gradle
+.gradle/
+build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+captures/
