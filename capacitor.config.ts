@@ -12,9 +12,13 @@ import type { CapacitorConfig } from '@capacitor/cli';
  * OWN surfaces: the offline screen (server unreachable — the honest
  * native fallback, never a browser error) and the boot screen.
  *
- * OTA: @capgo/capacitor-updater in autoUpdate mode against our OWN
- * backend endpoint (POST /api/app/update — the manifest protocol), so
- * the bundled shell updates over the air without a Play Store release.
+ * OTA: the remote-URL architecture IS the OTA lane — the app loads
+ * the live site, so every deploy of forgeyn.com ships to every install
+ * instantly, no store release, no bundle download. (The earlier
+ * @capgo/capacitor-updater lane was removed: on a server.url app it is
+ * officially unsupported — Capgo blocks live updates when server.url
+ * is set — and its heavy startup lifecycle was the crash surface
+ * behind the splash-screen crash on fresh installs.)
  */
 const config: CapacitorConfig = {
   appId: 'com.forgeyn.studio',
@@ -50,21 +54,6 @@ const config: CapacitorConfig = {
       overlaysWebView: true,
     },
     Browser: {},
-    PushNotifications: {
-      presentationOptions: ['badge', 'sound', 'alert'],
-    },
-    CapacitorUpdater: {
-      // OTA against THE SITE'S OWN ORIGIN (the manifest is served from
-      // the app-releases storage through /api/app/update — the capgo
-      // autoUpdate protocol: { version, url }). The app only ever knows
-      // forgeyn.com; backend moves can never break updates.
-      autoUpdate: {
-        endpoint: 'https://forgeyn.com/api/app/update',
-        autoDeleteFailed: true,
-        updateDeadline: '30000',
-      },
-      resetWhenUpdate: true,
-    },
   },
 };
 

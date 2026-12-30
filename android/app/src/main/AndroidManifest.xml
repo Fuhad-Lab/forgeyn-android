@@ -49,9 +49,9 @@
     </application>
 
     <!-- Permissions: the network (the live app is served from
-         forgeyn.com) + notifications (the native push lane,
-         targetSdk 33+ requires the runtime grant). -->
+         forgeyn.com). No push lane — FCM/Firebase is not configured, so
+         the plugin is deliberately absent (a register() without
+         google-services.json crashes natively). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>
