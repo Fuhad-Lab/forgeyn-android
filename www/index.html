@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Forgeyn Studio</title>
+  <style>
+    /* THE APP SHELL — the native boot screen (the live UI is served
+       from forgeyn.com/app; this page shows only for the instant
+       before the remote loads, or when the device is offline). */
+    :root { color-scheme: dark; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #161514; color: #F2EFE9;
+      display: grid; place-items: center;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .mark {
+      width: 84px; height: 84px; border-radius: 22px;
+      background: #F2EFE9; color: #161514;
+      display: grid; place-items: center;
+      font-size: 44px; font-weight: 800; letter-spacing: -0.04em;
+    }
+    p { margin-top: 18px; font-size: 14px; opacity: 0.72; letter-spacing: 0.01em; }
+    @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .mark { animation: breathe 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">F</div>
+    <p>Starting Forgeyn Studio…</p>
+  </main>
+  <script>
+    /* THE OFFLINE GUARD: if the remote app did not load within 12s
+       (no network), swap to the offline screen. */
+    setTimeout(function () {
+      if (location.href.indexOf("forgeyn.com") === -1) {
+        location.replace("offline.html");
+      }
+    }, 12000);
+  </script>
+</body>
+</html>

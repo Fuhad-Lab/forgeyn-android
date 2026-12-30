@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offline — Forgeyn Studio</title>
+  <style>
+    /* THE OFFLINE SCREEN (owner order 2026-12-30: custom offline
+       fallback screens) — the native fallback when forgeyn.com is
+       unreachable. A native app never shows a browser error page. */
+    :root { color-scheme: dark; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #161514; color: #F2EFE9;
+      display: grid; place-items: center;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    main { text-align: center; padding: 24px; max-width: 320px; }
+    .glyph {
+      width: 84px; height: 84px; margin: 0 auto 22px;
+      border-radius: 22px; background: #1E1F20;
+      display: grid; place-items: center;
+    }
+    .glyph svg { width: 40px; height: 40px; stroke: #9AA0A6; }
+    h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    p { margin-top: 10px; font-size: 14px; line-height: 1.6; color: #9AA0A6; }
+    button {
+      margin-top: 26px; padding: 13px 34px;
+      border: none; border-radius: 999px;
+      background: #F2EFE9; color: #161514;
+      font-size: 15px; font-weight: 600; font-family: inherit;
+      cursor: pointer;
+    }
+    button:active { transform: translateY(1px); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="glyph" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v10" /><path d="M8.5 9.5 12 13l3.5-3.5" /><path d="M5 17.5h14" />
+      </svg>
+    </div>
+    <h1>You&rsquo;re offline</h1>
+    <p>Forgeyn Studio needs a connection to build. Check your internet and try again.</p>
+    <button type="button" onclick="retry()">Try again</button>
+  </main>
+  <script>
+    function retry() {
+      window.location.replace("https://forgeyn.com/app");
+    }
+  </script>
+</body>
+</html>
