@@ -55,10 +55,13 @@ jobs:
       - name: Check out
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
-      - name: Set up Node
+      - name: Set up Node 24 (required by the Capacitor 9 CLI)
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: "22"
+          # Capacitor CLI 9.2.1 requires NodeJS >= 24.0.0 (live-proven in
+          # the 2027-01-02 run: "[fatal] The Capacitor CLI requires
+          # NodeJS >=24.0.0" on Node 22) — "24" tracks the current LTS.
+          node-version: "24"
           cache: npm
 
       - name: Set up JDK 21 (required by the Capacitor 9 Android project)
