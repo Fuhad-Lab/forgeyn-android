@@ -74,11 +74,13 @@ jobs:
       - name: Accept SDK licences and install the compile platform
         run: |
           set -euo pipefail
+          # Locate the installed sdkmanager (runner images version the folder, e.g. cmdline-tools/16.0).
+          SDKMANAGER="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n 1)"
           # `yes` ends on a broken pipe once sdkmanager exits; that is not a
           # failure, so this one pipeline runs without pipefail. If the licences
           # were not accepted, the install command below fails loudly.
-          ( set +o pipefail; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null )
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-37" > /dev/null
+          ( set +o pipefail; yes | "$SDKMANAGER" --licenses > /dev/null )
+          "$SDKMANAGER" "platform-tools" "platforms;android-37" > /dev/null
 
       - name: Install dependencies
         run: npm ci
