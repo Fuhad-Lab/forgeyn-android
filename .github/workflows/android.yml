@@ -68,9 +68,14 @@ jobs:
           java-version: "21"
 
       # The ubuntu runner ships the Android SDK (ANDROID_HOME) with sdkmanager.
-      # The project compiles against API 37 (android/variables.gradle); the exact
-      # build-tools version is left to the Android Gradle Plugin, which downloads
-      # it automatically once the SDK licences are accepted.
+      # The project compiles against API 37 (android/variables.gradle). NOTE
+      # the package name: since the minor-version SDK era the platform
+      # package is "platforms;android-37.0" — plain "platforms;android-37"
+      # does NOT exist in Google's repository (live-proven 2027-01-02: the
+      # sdkmanager answers "Failed to find package 'platforms;android-37'"
+      # while repository2-3.xml lists android-37.0 rev 2, Android 17). The
+      # exact build-tools version is left to the Android Gradle Plugin, which
+      # downloads it automatically once the SDK licences are accepted.
       - name: Accept SDK licences and install the compile platform
         run: |
           set -euo pipefail
@@ -80,7 +85,7 @@ jobs:
           # failure, so this one pipeline runs without pipefail. If the licences
           # were not accepted, the install command below fails loudly.
           ( set +o pipefail; yes | "$SDKMANAGER" --licenses > /dev/null )
-          "$SDKMANAGER" "platform-tools" "platforms;android-37" > /dev/null
+          "$SDKMANAGER" "platform-tools" "platforms;android-37.0" > /dev/null
 
       - name: Install dependencies
         run: npm ci

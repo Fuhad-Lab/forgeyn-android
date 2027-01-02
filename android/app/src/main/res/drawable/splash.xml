@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE SPLASH DRAWABLE — the brand canvas + the centered F mark, NEVER a
+     full-screen bitmap. THE BLUR LAW (owner order 2027-01-02: "fix the
+     blur"): the old splash.png was a full-screen bitmap that Android
+     STRETCHED to the window bounds (a 960x1600 xxhdpi image on a
+     1080x2340 screen = 1.13x horizontal / 1.46x vertical — the mark
+     elongated and blurred). A layer-list paints the solid #161514 canvas
+     (stretches freely — a solid color cannot blur) and centers the VECTOR
+     mark at its intrinsic 96dp — no scaling, no distortion, crisp on
+     every aspect ratio and density. (item-level android:gravity is
+     API 23+; minSdk is 30.) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- the platform canvas -->
+    <item android:drawable="@color/splash_background" />
+    <!-- the mark, centered, never scaled -->
+    <item
+        android:drawable="@drawable/splash_mark"
+        android:gravity="center" />
+</layer-list>

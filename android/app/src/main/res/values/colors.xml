@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- THE PLATFORM CANVAS — the exact color the splash, the launch
+         theme, the system status bar and the app's dark surfaces carry
+         (the MUI theme's canvas #161514). -->
+    <color name="splash_background">#161514</color>
+</resources>

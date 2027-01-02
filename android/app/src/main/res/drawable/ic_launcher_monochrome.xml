@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE MONOCHROME (API 33+ themed-icon) LAYER — the same official
+     velocity-slice F as a pure alpha mask (Android tints it with the
+     user's wallpaper). A VECTOR: the old PNG monochrome was an upscale
+     source on themed launchers. Geometry verbatim from the launcher
+     foreground, translated into the 108-canvas safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- the 128-box → 72 canvas-units: scale 0.5625, offset (18,18) -->
+    <group
+        android:scaleX="0.5625"
+        android:scaleY="0.5625"
+        android:translateX="18"
+        android:translateY="18">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M24,110 L54,110 L76.9,18 L46.9,18 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M81,42 L103,42 L125,20 L86.4,20 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M72,78 L92,78 L114,56 L77.5,56 Z" />
+    </group>
+</vector>

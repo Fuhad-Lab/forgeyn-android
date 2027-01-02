@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@mipmap/ic_launcher_background"/>
-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+    <!-- THE VECTOR LAW (owner order 2027-01-02: "fix the blur"): every
+         layer is a VECTOR, never the PNG mipmaps. The Android 12+ system
+         splash and every themed launcher draw the adaptive icon at up to
+         288dp (864px on a 3x screen) — the old PNG foreground (432px)
+         was upscaled ~2x there: THAT was the splash blur. Vectors
+         render 1:1-crisp at any size. (The PNG mipmaps below API 26 are
+         unreachable: minSdk is 30.) -->
+    <background android:drawable="@drawable/ic_launcher_background"/>
+    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
     <!-- The API 33+ themed-icon layer — the same official mark as an
          alpha mask (Android tints it with the user's wallpaper). -->
-    <monochrome android:drawable="@mipmap/ic_launcher_monochrome"/>
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
 </adaptive-icon>

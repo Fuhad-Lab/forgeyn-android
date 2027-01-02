@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE ANDROID 12+ SYSTEM SPLASH (API 31+): the launch screen the OS
+     paints from the activity's theme BEFORE any app code runs. Left to
+     the defaults (the core-splashscreen library's fallbacks), the system
+     shows the adaptive icon at the system background color — and the
+     icon's PIXEL foreground (the old mipmap PNGs) upscaled ~2x to the
+     288dp splash area is EXACTLY the blur the owner reported
+     (2027-01-02). Declared explicitly here, per the platform's own
+     splash contract:
+       • windowSplashScreenBackground — the platform canvas #161514
+         (never the system's default gray);
+       • windowSplashScreenAnimatedIcon — THE VECTOR MARK
+         (@drawable/splash_mark, the official velocity-slice F in Forge
+         blue): a vector renders 1:1-crisp at whatever size the OS draws
+         it — the blur is structurally impossible;
+       • postSplashScreenTheme — the clean handoff to the app theme (the
+         same pattern the archived native app used). -->
+<resources>
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_mark</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>

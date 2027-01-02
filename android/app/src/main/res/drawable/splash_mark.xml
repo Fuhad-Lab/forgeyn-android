@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE OFFICIAL VELOCITY-SLICE F — the splash mark (crisp at every
+     density: a VECTOR, never a bitmap). Verbatim geometry from
+     forge-favicon-dark.svg (the platform's identity, the same mark the
+     launcher's foreground carries), translated into the 101x92 identity
+     box (the 128-box x:24-125 / y:18-110), in the platform's Forge blue
+     #3B82F6. THE BLUR LAW (owner order 2027-01-02): the previous splash
+     drew bitmaps that the OS upscaled (the adaptive icon's PNG foreground
+     2x on the system splash, and the full-screen splash.png stretched to
+     the window) — a vector renders 1:1-crisp on every screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="87.4dp"
+    android:viewportWidth="101"
+    android:viewportHeight="92">
+    <!-- the stem -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M0,92 L30,92 L52.9,0 L22.9,0 Z" />
+    <!-- the upper arm -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M57,24 L79,24 L101,2 L62.4,2 Z" />
+    <!-- the lower arm -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M48,60 L68,60 L90,38 L53.5,38 Z" />
+</vector>

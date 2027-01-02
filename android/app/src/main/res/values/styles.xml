@@ -16,7 +16,16 @@
     </style>
 
 
+    <!-- THE LAUNCH THEME — the pre-Android-12 path. The window carries
+         the layer-list splash (the #161514 canvas + the centered vector
+         mark — see drawable/splash.xml); on API 31+ the v31 overlay
+         declares the system splash explicitly. postSplashScreenTheme:
+         core-splashscreen's installSplashScreen (the SplashScreen
+         plugin's launch lane) switches the activity to the app theme
+         the moment the splash hides — the same handoff the platform's
+         own template documents. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>
