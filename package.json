@@ -1,6 +1,6 @@
 {
   "name": "forgeyn-android",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "The Forgeyn Studio Android app — the Capacitor 9 native shell (OTA-updatable, Custom-Tab OAuth, native splash + status bar).",
   "scripts": {
