@@ -74,7 +74,10 @@ jobs:
       - name: Accept SDK licences and install the compile platform
         run: |
           set -euo pipefail
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          # `yes` ends on a broken pipe once sdkmanager exits; that is not a
+          # failure, so this one pipeline runs without pipefail. If the licences
+          # were not accepted, the install command below fails loudly.
+          ( set +o pipefail; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null )
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-37" > /dev/null
 
       - name: Install dependencies
