@@ -21,7 +21,6 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
-import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException;
 
 /**
  * GoogleSignIn — THE NATIVE GOOGLE SIGN-IN LANE (owner order 2027-01-02:
@@ -162,9 +161,14 @@ public class GoogleSignInPlugin extends Plugin {
             return;
         }
         final GoogleIdTokenCredential googleId;
+        // NOTE: googleid 1.2.1's createFrom() throws GoogleIdTokenParsingException at
+        // runtime WITHOUT declaring it (Kotlin has no checked exceptions — javac
+        // live-rejected the narrower catch as "never thrown in body"). The broad
+        // catch covers it and every other parse failure shape (the documented
+        // IllegalArgumentException included) with the same honest rejection.
         try {
             googleId = GoogleIdTokenCredential.createFrom(credential.getData());
-        } catch (GoogleIdTokenParsingException e) {
+        } catch (Exception e) {
             Log.w(TAG, "Unreadable Google ID token response: " + e.getClass().getSimpleName());
             call.reject("Google returned an unreadable sign-in response. Please try again.", ERROR_SIGN_IN_FAILED);
             return;
