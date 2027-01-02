@@ -2,3 +2,6 @@
 # secrets — never committed
 forgeyn-release.keystore
 android/keystore.properties
+
+# dependencies are installed on the build machine (npm ci) - never committed
+node_modules/
