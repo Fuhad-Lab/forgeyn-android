@@ -25,6 +25,16 @@ shell's own surfaces (the offline screen + the boot page).
   forgeyn.com/get-app).
 - `npm run aab` → the signed AAB (the Play Store artifact).
 
+### GitHub Actions (the build lane since 2027-01-02)
+
+`.github/workflows/android.yml` builds the shell on every change to the Android project,
+the web shell or its dependencies (and on demand from the Actions tab). It always proves
+the toolchain with a debug APK; it produces the **signed** APK and AAB as artifacts once these
+repository secrets exist: `ANDROID_KEYSTORE_BASE64` (base64 of `forgeyn-release.keystore`),
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. The keystore and its
+credentials are never committed. Publishing a release to the `app-releases` storage bucket
+(the OTA manifest) remains a deliberate manual step.
+
 ## OTA updates
 
 @capgo/capacitor-updater (autoUpdate) checks

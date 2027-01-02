@@ -1,0 +1,134 @@
+# THE ANDROID BUILD LANE (owner decision 2027-01-02): GitHub Actions builds the
+# Capacitor shell. Nothing secret is ever committed — the release keystore and
+# its passwords live in this repository's Actions secrets:
+#
+#   ANDROID_KEYSTORE_BASE64    base64 of forgeyn-release.keystore
+#                              (base64 -w0 forgeyn-release.keystore > keystore.b64)
+#   ANDROID_KEYSTORE_PASSWORD  the keystore password   (storePassword)
+#   ANDROID_KEY_ALIAS          the signing key alias   (keyAlias)
+#   ANDROID_KEY_PASSWORD       the signing key password (keyPassword)
+#
+# Until those four secrets exist, every run still proves the toolchain with a
+# debug build and skips the signed release with a notice. With the secrets set,
+# each run also produces the signed APK and AAB as downloadable artifacts.
+# Publishing an APK to the app-releases storage bucket stays a manual,
+# deliberate step (it changes what every installed app is offered as an update).
+name: Android build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "www/**"
+      - "assets/**"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/android.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "www/**"
+      - "assets/**"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the Capacitor shell
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Set up JDK 21 (required by the Capacitor 9 Android project)
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+
+      - name: Accept SDK licences (lets Gradle fetch the exact platform and build-tools AGP needs)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync the web shell into the Android project
+        run: npx cap sync android
+
+      - name: Debug build (proves the toolchain; needs no secrets)
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: forgeyn-studio-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Prepare release signing material (repository secrets, written only on the runner)
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64}" ] || [ -z "${KEYSTORE_PASSWORD}" ] || [ -z "${KEY_ALIAS}" ] || [ -z "${KEY_PASSWORD}" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Release signing not configured::Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD as repository secrets to produce a signed release."
+            exit 0
+          fi
+          umask 077
+          printf '%s' "${KEYSTORE_BASE64}" | base64 -d > "$RUNNER_TEMP/forgeyn-release.keystore"
+          cat > android/keystore.properties <<EOF
+          storeFile=$RUNNER_TEMP/forgeyn-release.keystore
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Signed release build (APK + AAB)
+        if: steps.signing.outputs.ready == 'true'
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease bundleRelease
+
+      - name: Upload the signed release artifacts
+        if: steps.signing.outputs.ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: forgeyn-studio-release
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+
+      - name: Remove the signing material from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/forgeyn-release.keystore" android/keystore.properties
