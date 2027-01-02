@@ -1,27 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The adaptive-icon foreground — the OFFICIAL Velocity-Slice F
-     (the platform's own mark, verbatim geometry from
-     forge-favicon-dark.svg) scaled into the safe zone: the 128-unit
-     identity box maps to 72/108 of the 108dp canvas. -->
+<!-- The adaptive-icon foreground — THE OFFICIAL ForgeMark (owner order
+     2027-01-02: "Why is it a generic F instead of our branded Forgeyn
+     logo?"): the EXACT geometry the platform's own identity component
+     renders (arcforge src/components/forge/tokens.ts FORGE_TOKENS.geo —
+     the mark on the site's auth page, headers and boot canvas), never a
+     hand-copied approximation. The previous drawable's polygons drifted
+     from the official tokens (the stem widened, both arms displaced
+     right) — that drift was the "generic F". The 128-unit identity box
+     maps to 58.4 canvas-units: scale 0.456, offset 24.816 — every glyph
+     vertex sits inside the adaptive icon's 66dp SAFE ZONE (worst vertex
+     exactly at radius 33), so circle-masked launchers never clip a
+     stroke. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportHeight="108"
     android:viewportWidth="108">
-    <!-- the 128-box → 72 canvas-units: scale 0.5625, offset (18,18) -->
+    <!-- the 128-box -> safe-zone canvas-units: scale 0.456, offset 24.816 -->
     <group
-        android:scaleX="0.5625"
-        android:scaleY="0.5625"
-        android:translateX="18"
-        android:translateY="18">
+        android:scaleX="0.456"
+        android:scaleY="0.456"
+        android:translateX="24.816"
+        android:translateY="24.816">
+        <!-- the stem (FORGE_TOKENS.geo.stem) -->
         <path
             android:fillColor="#3B82F6"
-            android:pathData="M24,110 L54,110 L76.9,18 L46.9,18 Z" />
+            android:pathData="M24,110 L50,110 L72.9,18 L46.9,18 Z" />
+        <!-- the upper arm (FORGE_TOKENS.geo.top) -->
         <path
             android:fillColor="#3B82F6"
-            android:pathData="M81,42 L103,42 L125,20 L86.4,20 Z" />
+            android:pathData="M73.5,40 L101.5,40 L121.5,20 L78.4,20 Z" />
+        <!-- the lower arm (FORGE_TOKENS.geo.mid) -->
         <path
             android:fillColor="#3B82F6"
-            android:pathData="M72,78 L92,78 L114,56 L77.5,56 Z" />
+            android:pathData="M64.5,76 L90.5,76 L110.5,56 L69.5,56 Z" />
     </group>
 </vector>

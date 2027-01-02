@@ -1,28 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- THE MONOCHROME (API 33+ themed-icon) LAYER — the same official
-     velocity-slice F as a pure alpha mask (Android tints it with the
-     user's wallpaper). A VECTOR: the old PNG monochrome was an upscale
-     source on themed launchers. Geometry verbatim from the launcher
-     foreground, translated into the 108-canvas safe zone. -->
+<!-- THE MONOCHROME (API 33+ themed-icon) LAYER — the same OFFICIAL
+     ForgeMark as a pure alpha mask (Android tints it with the user's
+     wallpaper). The EXACT geometry the platform's identity component
+     renders (arcforge FORGE_TOKENS.geo — owner order 2027-01-02: "our
+     branded Forgeyn logo", not a generic F), inside the adaptive icon's
+     safe zone (scale 0.456, offset 24.816 — worst vertex at radius 33,
+     circle masks never clip a stroke). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- the 128-box → 72 canvas-units: scale 0.5625, offset (18,18) -->
+    android:viewportHeight="108"
+    android:viewportWidth="108">
     <group
-        android:scaleX="0.5625"
-        android:scaleY="0.5625"
-        android:translateX="18"
-        android:translateY="18">
+        android:scaleX="0.456"
+        android:scaleY="0.456"
+        android:translateX="24.816"
+        android:translateY="24.816">
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M24,110 L54,110 L76.9,18 L46.9,18 Z" />
+            android:pathData="M24,110 L50,110 L72.9,18 L46.9,18 Z" />
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M81,42 L103,42 L125,20 L86.4,20 Z" />
+            android:pathData="M73.5,40 L101.5,40 L121.5,20 L78.4,20 Z" />
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M72,78 L92,78 L114,56 L77.5,56 Z" />
+            android:pathData="M64.5,76 L90.5,76 L110.5,56 L69.5,56 Z" />
     </group>
 </vector>
