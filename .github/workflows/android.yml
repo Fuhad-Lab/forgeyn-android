@@ -67,11 +67,15 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up the Android SDK
-        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
-
-      - name: Accept SDK licences (lets Gradle fetch the exact platform and build-tools AGP needs)
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+      # The ubuntu runner ships the Android SDK (ANDROID_HOME) with sdkmanager.
+      # The project compiles against API 37 (android/variables.gradle); the exact
+      # build-tools version is left to the Android Gradle Plugin, which downloads
+      # it automatically once the SDK licences are accepted.
+      - name: Accept SDK licences and install the compile platform
+        run: |
+          set -euo pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-37" > /dev/null
 
       - name: Install dependencies
         run: npm ci
