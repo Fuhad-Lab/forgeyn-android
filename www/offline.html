@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offline — Forgeyn Studio</title>
+  <style>
+    /* THE OFFLINE SCREEN (owner order 2026-12-30: custom offline
+       fallback screens) — the native fallback when forgeyn.com is
+       unreachable. A native app never shows a browser error page. */
+    :root { color-scheme: dark; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #161514; color: #F2EFE9;
+      display: grid; place-items: center;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    main { text-align: center; padding: 24px; max-width: 320px; }
+    /* THE OFFICIAL MARK — the Velocity-Slice F (the platform's identity
+       geometry, verbatim from forge-favicon-dark.svg) on the quiet
+       brand tile: the offline screen carries the brand, not a random
+       glyph. */
+    .glyph {
+      width: 84px; height: 84px; margin: 0 auto 22px;
+      border-radius: 22px; background: #1E1F20;
+      display: grid; place-items: center;
+    }
+    .glyph svg { width: 44px; height: 44px; display: block; }
+    h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    p { margin-top: 10px; font-size: 14px; line-height: 1.6; color: #9AA0A6; }
+    button {
+      margin-top: 26px; padding: 13px 34px;
+      border: none; border-radius: 999px;
+      background: #F2EFE9; color: #161514;
+      font-size: 15px; font-weight: 600; font-family: inherit;
+      cursor: pointer;
+    }
+    button:active { transform: translateY(1px); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="glyph" aria-hidden="true">
+      <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#3B82F6">
+          <polygon points="24.0,110.0 54.0,110.0 76.9,18.0 46.9,18.0"/>
+          <polygon points="81.0,42.0 103.0,42.0 125.0,20.0 86.4,20.0"/>
+          <polygon points="72.0,78.0 92.0,78.0 114.0,56.0 77.5,56.0"/>
+        </g>
+      </svg>
+    </div>
+    <h1>You&rsquo;re offline</h1>
+    <p>Forgeyn Studio needs a connection to build. Check your internet and try again.</p>
+    <button type="button" onclick="retry()">Try again</button>
+  </main>
+  <script>
+    function retry() {
+      window.location.replace("https://forgeyn.com/app");
+    }
+  </script>
+</body>
+</html>

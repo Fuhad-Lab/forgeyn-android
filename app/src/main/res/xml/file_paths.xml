@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- OTA: the downloaded release APK is shared with the system installer
-     through the app's private files dir (cache-updates/) — nothing is
-     world-readable, the grant is a one-shot URI permission. -->
-<paths>
-    <files-path name="ota" path="ota/" />
-</paths>
