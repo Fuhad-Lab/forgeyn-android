@@ -1,3 +1,12 @@
+# Forgeyn Studio — Android shell v2.1.0 (the Capacitor fallback)
+
+> **Owner decision, 2027-01-02:** the native Kotlin/Compose rewrite (v2.0.0) is archived on the branch
+> `archive/native-compose-v2`. `main` is the **Capacitor 9 shell** again. It loads the live UI from
+> `https://forgeyn.com/app` (`capacitor.config.ts`), so every deploy of forgeyn.com reaches every install
+> instantly — that remote-URL architecture **is** the OTA lane (Capgo live-updates are not supported
+> together with `server.url`). Build: `npm ci && npx cap sync android`, then `cd android && ./gradlew assembleRelease`
+> (release keystore via the gitignored `keystore.properties`). `versionCode 4` upgrades over v1.1.0 (2) and v2.0.0 (3).
+
 # Forgeyn Studio — The Android App
 
 The Capacitor 9 native shell. The live UI is served from
