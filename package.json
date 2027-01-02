@@ -2,15 +2,16 @@
   "name": "forgeyn-android",
   "version": "2.1.0",
   "private": true,
-  "description": "The Forgeyn Studio Android app — the Capacitor 9 native shell (OTA-updatable, Custom-Tab OAuth, native splash + status bar).",
+  "description": "The Forgeyn Studio Android app \u2014 the Capacitor 9 native shell (OTA-updatable, Custom-Tab OAuth, native splash + status bar).",
   "scripts": {
-    "build:www": "echo 'the bundled www is the native shell (offline screens) — the live UI is served from forgeyn.com/app'",
+    "build:www": "echo 'the bundled www is the native shell (offline screens) \u2014 the live UI is served from forgeyn.com/app'",
     "sync": "cap sync android",
     "apk": "cd android && ./gradlew assembleRelease",
     "aab": "cd android && ./gradlew bundleRelease"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.1"
+    "@capacitor/cli": "^9.2.1",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",
