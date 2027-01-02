@@ -19,3 +19,13 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# ── NATIVE GOOGLE SIGN-IN (GoogleSignInPlugin) ──
+# Credential Manager's Play-services provider is looked up reflectively;
+# the release build minifies (minifyEnabled true), so the provider classes
+# must survive. The rules are the ones Supabase's Android guide publishes
+# for this exact dependency set (androidx.credentials + googleid).
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** {
+  *;
+}

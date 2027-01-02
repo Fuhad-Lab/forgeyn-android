@@ -48,5 +48,9 @@ bundles/ + update `update-manifest.json`.
 @capacitor/push-notifications is installed and wired. Live delivery
 needs the owner's Firebase project (google-services.json + the
 google-services gradle plugin — 2 lines in android/app/build.gradle
-uncomment when ready). Email/password and the Custom-Tab OAuth flows
-work today.
+uncomment when ready). Email/password works today; Google signs in
+NATIVELY through Android Credential Manager (the app-module
+`GoogleSignInPlugin` — the page hands Google's ID token to the
+platform's own `auth-session` lane), with the Chrome Custom-Tab OAuth
+flows kept as the fallback for devices where Credential Manager cannot
+run and for the browser; GitHub still rides the Custom Tab.
